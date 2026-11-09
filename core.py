@@ -16,7 +16,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 BOX_KG = 15          # 어센틱에스프레소블렌드 1kg 박스 기준
 OTHER_BOX_KG = 12.3  # 기타 원두 박스 기준 (부피 때문에 12.3kg, 250g 48봉=12kg · 1022 실측 반영)
 # 기타 원두 박스에 쓸 빈 박스 크기: 박스 중량(kg)이 상한 이하이면 그 크기 박스 (분배 인쇄용 접수표 '필요 박스')
-BOX_SIZE_RULE = [(5, 5), (10, 10), (99, 15)]   # (중량 상한 kg, 박스 크기 kg)
+BOX_SIZE_RULE = [(2, 2), (2.5, 3), (5, 5), (10, 10), (99, 15)]   # (중량 상한 kg, 박스 크기 kg) — 이하이면 그 박스
 NO_BOX = {"본점"}                               # 필요 박스 계산에서 빼는 지점
 AUTHENTIC = "어센틱에스프레소블렌드1kg"           # 공백 제거 후 비교
 AUTHENTIC_LABEL = "어센틱에스프레소블렌드1kg"     # 송장 품목(F열) 표기
