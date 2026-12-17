@@ -29,6 +29,7 @@ ALIAS = {
     "스타필드하남": "스타필드하남", "청주": "청주지웰", "교육서비스": "교육서비스",
     "IFC": "IFC몰", "현대송도": "현대아울렛송도", "현대동대문": "현대아울렛동대문",
     "성수": "성수", "신세계대구": "신세계대구", "청량리": "청량리",
+    "여의도": "여의도한강공원",                  # '여의도'만으로는 여의도역점과 겹쳐 중복매칭 → 제외되던 문제
     "성수(교육)": "더서울하우스오브점(성수)",    # 2026-11 신규: 성수(교육) → 더서울하우스오브점(성수) 주소로 발송
 }
 # 같은 주소로 가는 지점이 둘 이상일 때 송장 수취인명 뒤에 붙여 구분 (예: …더서울하우스오브점(성수)교육(1/1))
@@ -220,7 +221,7 @@ def process(order_src, addr_src):
             if a_kg + o_kg == 0:
                 note += " (발주없음)"
             else:
-                missing.append((bname, a_kg, o_kg))
+                missing.append((bname + (" (주소 2곳 이상 매칭 — ALIAS 확인)" if "중복" in note else ""), a_kg, o_kg))
             summary.append([bname, "", a_kg, a_box, o_kg, o_box, 0, note])
             continue
         recv = addr[0] + RECV_TAG.get(_norm(bname), "")
